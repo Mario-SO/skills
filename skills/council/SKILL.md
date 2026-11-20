@@ -20,9 +20,17 @@ Done when the branch file's Target criterion holds.
 
 ## 2. Convene the council
 
-Two members from different providers: GPT-6.1 Sol and Opus 5.5. Add a third only for a distinct specialty or a deadlock. Three is the cap, replacements included.
+Launch four independent members, one per model:
 
-- Look up exact model identifiers through the host. If a preferred model is unavailable, name the gap and get the user's approval for a specific alternative. Keep investigating while you wait.
+| Model | Preferred speed |
+| --- | --- |
+| GPT-6.2 Sol | Ultrafast |
+| Fable 5.2 | Fast, when supported |
+| Opus 5.5 | Fast, when supported |
+| GPT-6.2 Astra | Fast, when supported |
+
+- Look up exact model identifiers and supported speed options through the host. Pass the advertised speed settings explicitly when launching each member. If the preferred speed is unavailable, use the fastest supported speed for that same model and disclose it. Keep reasoning effort independent of speed; preserve the host default unless the user specifies it.
+- If a requested model is unavailable, name the gap and get the user's approval for a specific alternative. Keep investigating while you wait. Keep the council to these four seats; an approved replacement fills its original seat.
 - Without cross-provider delegation, report the council as blocked. Two runs of one model, or you alone, make no council.
 - Give every member the same packet: the snapshot, raw requirements, repository instructions, source locations, and raw evidence or check results. Leave your own hypothesis out.
 - Launch members blind, before any member sees another's conclusions. Each is a read-only leaf.
@@ -45,4 +53,4 @@ Done when every claim is verified, dismissed with a reason, or open with its mis
 
 ## 4. Report
 
-Follow the branch file's **Report** section. Always state the actual models used, the verification you performed, the limits, and the status: complete, partial, blocked, or inconclusive. Council agreement is evidence, not proof.
+Follow the branch file's **Report** section. Always state the actual models and speed settings used, any unsupported speed requests, the verification you performed, the limits, and the status: complete, partial, blocked, or inconclusive. Council agreement is evidence, not proof.
