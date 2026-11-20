@@ -11,6 +11,8 @@ Use the repository's PR template with these sections:
 - **Verification:** checks and results, limits, and both councils with actual models and resolved objections. Link the originating issue or task.
 - **Visual:** when behavior changes, a labeled before and after of the same scenario, embedded in the description. UI changes use paired screenshots from [ui-evidence.md](ui-evidence.md). Otherwise pick the simplest fit: a Mermaid flow or sequence diagram for control flow, a state diagram for transitions, or a comparison table for inputs and outputs. Base it on observed evidence or verified code paths, and label a conceptual diagram as conceptual.
 
+Include a compact reuse statement in **After**: name the existing path used and justify any new query, field, fetch, or abstraction by its demonstrated gap. Link relevant source or the decision record so reviewers can verify the choice. This records the pre-implementation reuse decision; it does not replace that gate.
+
 If mandatory template content cannot fit in 200 words, report the conflict. After each update, recount the words and confirm the visual renders and matches the latest head.
 
 ## Ownership

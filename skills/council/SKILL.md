@@ -35,9 +35,9 @@ Launch four independent members, one per model:
 - Give every member the same packet: the snapshot, raw requirements, repository instructions, source locations, and raw evidence or check results. Leave your own hypothesis out.
 - Launch members blind, before any member sees another's conclusions. Each is a read-only leaf.
 
-Brief each member with the branch file's **Brief**, followed by:
+Brief each member with the branch file's **Brief**, the absolute path to [reuse before implementation](references/reuse-before-build.md), and:
 
-> Answer "What existing code can solve this?" and "Which proposed changes are unnecessary?" Cite a source location for every claim. Separate verified facts from hypotheses. Report your verification limits. Make no edits, post no comments, and launch no agents.
+> Read the reuse gate. Trace the existing data/code path and supply its decision record for each proposed addition; a list of reusable symbols is insufficient. Challenge unnecessary changes and conflicts between the story and existing behavior. Cite a source location for every claim. Separate verified facts from hypotheses. Report your verification limits. Make no edits, post no comments, and launch no agents.
 
 Done when every member has returned a report.
 

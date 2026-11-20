@@ -20,7 +20,9 @@ Keep a task record outside tracked files, in host state or a local note: council
 
 Run `council` on its investigate branch with the original task and artifacts, before choosing a solution or editing code.
 
-Done when the council is complete, supports a diagnosis or recommendation, and every material owner decision is resolved. An inconclusive council stays inconclusive: report the missing evidence or decision.
+Apply [reuse before implementation](../council/references/reuse-before-build.md). Record the existing data/code path and a concrete gap for each proposed addition. Show the compact implementation delta before edits; surface conflicts between the story and existing product behavior.
+
+Done when the council is complete, the reuse gate passes, and every material owner decision is resolved. An inconclusive council stays inconclusive: report the missing evidence or decision.
 
 ## 2. Prepare
 
@@ -30,13 +32,13 @@ Done when you are on a task branch, no duplicate PR exists, and any UI baseline 
 
 ## 3. Implement
 
-Implement the lean approach from step 1. Where practical, the regression check goes red before the fix and green after it. Run the acceptance checks and repository-required validation. Show with evidence that any failure you leave is pre-existing. For UI work, capture the after screenshots.
+Implement the lean approach from step 1. Reopen the reuse gate before adding surfaces absent from the decision record. Where practical, the regression check goes red before the fix and green after it. Run the acceptance checks and repository-required validation. Show with evidence that any failure you leave is pre-existing. For UI work, capture the after screenshots.
 
 Done when the acceptance criteria hold and checks pass, or the user has accepted a disclosed verification limit.
 
 ## 4. Review
 
-Run `council` on its review branch against the actual diff, with fixes authorized. Supply the requirements, task record, and check results. Material fixes made later, including Bugbot fixes, return to this review.
+Run `council` on its review branch against the actual diff, with fixes authorized. Supply the requirements, reuse decisions, task record, and check results. Require reviewers to challenge additions against existing code outside the diff. Material fixes made later, including Bugbot fixes, return to this review.
 
 Done when the council is complete and no substantiated blocking finding remains.
 

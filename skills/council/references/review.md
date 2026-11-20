@@ -6,6 +6,8 @@ Accept a PR, branch, commit, commit range, patch, or local changes. With no targ
 
 Read the task or issue and the PR description. Trace the connected code: callers, interfaces, tests, configuration, and dependencies.
 
+Read [reuse before implementation](reuse-before-build.md) and apply its review section. Audit new queries, fields, data fetches, and abstractions against existing paths outside the diff. Obtain the reuse decision record when available; independently reconstruct it when missing. A missing record alone is not a code defect, but an addition without a demonstrated gap remains an unresolved design finding.
+
 Done when the base resolves, the diff is non-empty, and you can state the intended behavior in one sentence. Ask for a target when none of these hold. Report missing context as missing context, not as a defect.
 
 ## Brief
