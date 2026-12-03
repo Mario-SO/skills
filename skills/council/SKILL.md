@@ -35,6 +35,22 @@ Launch four independent members, one per model:
 - Give every member the same packet: the snapshot, raw requirements, repository instructions, source locations, and raw evidence or check results. Leave your own hypothesis out.
 - Launch members blind, before any member sees another's conclusions. Each is a read-only leaf.
 
+### Terminal hosts
+
+A terminal agent (Claude Code, Codex CLI) has cross-provider delegation through the other lab's headless CLI, which runs each model in its own official harness. Use it before reporting the council as blocked.
+
+| Seat | From Claude Code | From Codex CLI |
+| --- | --- | --- |
+| GPT-6.2 Sol | `codex exec --ephemeral -s read-only -m gpt-6.2-sol -c service_tier='"ultrafast"' -C <repo> -o <out> -` | native subagent, or the same command |
+| GPT-6.2 Astra | `codex exec --ephemeral -s read-only -m gpt-6.2-astra -c service_tier='"priority"' -C <repo> -o <out> -` | native subagent, or the same command |
+| Fable 5.2 | native subagent, model `fable` | `claude -p --model claude-fable-5-2 --permission-mode plan --output-format json < <brief>` |
+| Opus 5.5 | native subagent, model `opus` | `claude -p --model claude-opus-5-5 --permission-mode plan --output-format json < <brief>` |
+
+- Write the brief to a file and pipe it on stdin (`-` for `codex exec`). Add `--skip-git-repo-check` outside a git repo. Read each member's report from `-o <out>` or the JSON `result`.
+- Launch all four in parallel (background shell jobs, or parallel subagent calls) so no member waits on another.
+- Codex speed ids come from `~/.codex/models_cache.json` (`service_tiers`: `priority` = Fast, `ultrafast` = Ultrafast). For `claude -p`, read `usage.speed` from the JSON output; if it is `standard`, report the Claude seat as run at standard speed.
+- Inside Rex, you may instead open each member in its own pane (`rex` skill) so the user can watch, but still collect reports from the output files.
+
 Brief each member with the branch file's **Brief**, the absolute path to [reuse before implementation](references/reuse-before-build.md), and:
 
 > Read the reuse gate. Trace the existing data/code path and supply its decision record for each proposed addition; a list of reusable symbols is insufficient. Challenge unnecessary changes and conflicts between the story and existing behavior. Cite a source location for every claim. Separate verified facts from hypotheses. Report your verification limits. Make no edits, post no comments, and launch no agents.
