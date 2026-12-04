@@ -22,12 +22,14 @@ Done when the branch file's Target criterion holds.
 
 Launch four independent members, one per model:
 
-| Model | Preferred speed |
-| --- | --- |
-| GPT-6.2 Sol | Ultrafast |
-| Fable 5.2 | Fast, when supported |
-| Opus 5.5 | Fast, when supported |
-| GPT-6.2 Astra | Fast, when supported |
+| Model | Preferred speed | Review lens |
+| --- | --- | --- |
+| GPT-6.2 Sol | Ultrafast | Defects |
+| Fable 5.2 | Fast, when supported | Patterns |
+| Opus 5.5 | Fast, when supported | Defects |
+| GPT-6.2 Astra | Fast, when supported | Patterns |
+
+A review splits the seats by lens, one model of each provider per lens, because a member asked for both spends its attention on defects and skims the comparison with existing code. Each member gets only its own lens brief from the branch file. An investigation has one brief; every seat gets it.
 
 - Look up exact model identifiers and supported speed options through the host. Pass the advertised speed settings explicitly when launching each member. If the preferred speed is unavailable, use the fastest supported speed for that same model and disclose it. Keep reasoning effort independent of speed; preserve the host default unless the user specifies it.
 - If a requested model is unavailable, name the gap and get the user's approval for a specific alternative. Keep investigating while you wait. Keep the council to these four seats; an approved replacement fills its original seat.
@@ -51,7 +53,7 @@ A terminal agent (Claude Code, Codex CLI) has cross-provider delegation through 
 - Codex speed ids come from `~/.codex/models_cache.json` (`service_tiers`: `priority` = Fast, `ultrafast` = Ultrafast). For `claude -p`, read `usage.speed` from the JSON output; if it is `standard`, report the Claude seat as run at standard speed.
 - Inside Rex, you may instead open each member in its own pane (`rex` skill) so the user can watch, but still collect reports from the output files.
 
-Brief each member with the branch file's **Brief**, the absolute path to [reuse before implementation](references/reuse-before-build.md), and:
+Brief each member with the branch file's **Brief** (for a review, the brief of its lens), the absolute path to [reuse before implementation](references/reuse-before-build.md), and:
 
 > Read the reuse gate. Trace the existing data/code path and supply its decision record for each proposed addition; a list of reusable symbols is insufficient. Challenge unnecessary changes and conflicts between the story and existing behavior. Cite a source location for every claim. Separate verified facts from hypotheses. Report your verification limits. Make no edits, post no comments, and launch no agents.
 

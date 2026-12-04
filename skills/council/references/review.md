@@ -12,12 +12,36 @@ Done when the base resolves, the diff is non-empty, and you can state the intend
 
 ## Brief
 
+Two lenses, two members each (see the seat table). Give a member only its own brief.
+
+### Defects brief
+
 > Review the change and its connected code against the requirements and repository instructions. Check correctness, missed callers, regressions, error handling, test quality, and unnecessary complexity, plus security, accessibility, and performance where the change touches them. Prioritize defects the change introduces or exposes. For each finding, give the location, triggering condition, user impact, evidence, and smallest correction.
+
+### Patterns brief
+
+> Your only job is to find where this change does something the repository or its dependencies already do, or does it a different way from the rest of the codebase. Do not report correctness defects.
+>
+> 1. **List every addition in the diff**: new files, exported functions and helpers, dependencies, events or topics, API operations and fields, config variables, stored state, test helpers and fakes, and every block that parses, formats, validates, retries, maps errors, or talks to an external service by hand.
+> 2. **For each addition, run three searches and keep what you ran:**
+>    - **Sibling:** where does this repository already do the same job? Open the two nearest features that do it and compare how. The pattern counts even when no document states it.
+>    - **Library:** does an installed dependency, a shared package, or a framework option already do this?
+>    - **Rule:** what do the repository's agent files, skills, and docs for this area say?
+> 3. **Return one row per addition**, most important first:
+>
+>    | Addition (file:line) | Closest precedent (file:line), or the searches that found none | Same or different | Smaller or more conventional alternative, with rough size | Confidence |
+>    | --- | --- | --- | --- | --- |
+>
+> Also flag code that is longer or more indirect than the job needs: a wrapper around every call, flexibility nothing uses, the same value declared twice, one handler that does everything. Say plainly when an addition is fine. A row with no precedent must show its searches; "none found" alone is not a result.
+>
+> Two examples of what to catch. A new workflow exported the Slack-sending helper so it could post its own message, when every other feature publishes an event and one sender builds and posts it. A function stripped HTML with regexes and a hand-made entity table, when a parser library was already in the lockfile.
 
 ## Reconcile
 
 - Confirm each finding applies to the snapshot. A pre-existing defect counts when the change makes it reachable or worse.
-- Style counts only when it breaks a documented convention or causes a material maintenance cost.
+- A patterns row marked "different" is a finding once you have opened the precedent and confirmed it does the same job. The precedent is the evidence: an unwritten pattern that the rest of the code follows counts as much as a documented one. Dismiss a row only with the requirement the existing path cannot meet.
+- A patterns report with fewer rows than the diff has additions is incomplete. Send it back for the missing rows, or audit them yourself.
+- Formatting and naming taste count only when they break a documented convention or cause a material maintenance cost.
 - When fixes are authorized, apply the smallest correction that fits repository patterns, rerun affected checks, and send material fixes to a fresh blind review.
 
 ## Report
@@ -28,5 +52,7 @@ Lead with findings in severity order: critical, high, medium, or low, by impact 
 - **Location:** a clickable file and line, or the smallest changed range.
 - **Evidence and effect:** the triggering condition, the observed behavior, and why it matters.
 - **Correction:** the smallest fix.
+
+After the defects, always include a section **Departures from repository patterns**: the number of additions audited, then one line per confirmed departure with the addition, the precedent, and the conventional alternative. When there are none, say so and give the number audited; an empty section without the count means the audit did not happen.
 
 Then state the reviewed scope and snapshot. With no actionable findings, say so directly and list the remaining risks.
