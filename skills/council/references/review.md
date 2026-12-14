@@ -13,6 +13,8 @@ Done when the base resolves, the diff is non-empty, and you can state the intend
 ## Brief
 
 > Complete both passes independently. Return one report with **Defects** and **Patterns** sections. If you find no defects, say so. If the diff has no additions, report zero additions audited.
+>
+> Focus on real use. Before pursuing a possible failure, identify who or what would trigger it and why that is likely in practice. Ground it in a normal workflow, a routine failure such as a timeout, or evidence that it actually happens. Skip contrived inputs, unlikely chains of events, and safeguards for hypothetical future uses. A synthetic reproduction alone cannot establish likelihood.
 
 ### Defects brief
 
@@ -39,6 +41,7 @@ Done when the base resolves, the diff is non-empty, and you can state the intend
 ## Reconcile
 
 - Confirm each finding applies to the snapshot. A pre-existing defect counts when the change makes it reachable or worse.
+- Apply the same real-use test before ranking findings. Omit obscure scenarios from the entire report, including suggested tests, follow-up work, and residual risks.
 - A patterns row marked "different" is a finding once you have opened the precedent and confirmed it does the same job. The precedent is the evidence: an unwritten pattern that the rest of the code follows counts as much as a documented one. Dismiss a row only with the requirement the existing path cannot meet.
 - Check each member's report for both sections and one patterns row per addition. Ask that member to complete any missing work. If a report remains incomplete, mark the council partial and identify the gap.
 - Formatting and naming taste count only when they break a documented convention or cause a material maintenance cost.
@@ -55,4 +58,4 @@ Lead with findings in severity order: critical, high, medium, or low, by impact 
 
 After the defects, always include a section **Departures from repository patterns**: the number of additions audited, then one line per confirmed departure with the addition, the precedent, and the conventional alternative. When there are none, say so and give the number audited; an empty section without the count means the audit did not happen.
 
-Then state the reviewed scope and snapshot. With no actionable findings, say so directly and list the remaining risks.
+Then state the reviewed scope and snapshot. If there are no actionable findings, say so directly. Mention only concrete gaps in verification that matter for real use.
