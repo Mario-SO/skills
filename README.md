@@ -37,7 +37,7 @@ Use all-in to fix https://github.com/owner/repo/issues/123
 
 ## council
 
-**What it does.** Two independent models from different providers (GPT-6.1 Sol and Opus 5.5 by default, three at most) work blind. The coordinator verifies their claims and reports what the evidence supports. It has two branches: review a change, or investigate an issue before implementation.
+**What it does.** The council requests Fast mode for GPT-6.3 Astra, Opus 5.5, and Fable 5.2. Each model independently checks for defects and departures from repository patterns. The council can also investigate an issue before implementation. The coordinator verifies the models' claims and reports what the evidence supports.
 
 **When to reach for it.** Type it, or the agent reaches for it when you ask for a council review or investigation.
 
@@ -49,7 +49,7 @@ Use council to investigate https://github.com/owner/repo/issues/123
 **Common questions.**
 
 - *Does it change code?* It reports by default. Ask explicitly for fixes or posted review comments.
-- *What if a preferred model is unavailable?* It asks you to approve a specific substitute. Without cross-provider delegation, it reports the council as blocked.
+- *What if a model or Fast mode is unavailable?* It asks you to approve a specific substitute. Without cross-provider delegation, it reports the council as blocked.
 
 **It's working if** every finding has a location and evidence, a substantiated finding survives even when one member alone raised it, and partial councils say so.
 

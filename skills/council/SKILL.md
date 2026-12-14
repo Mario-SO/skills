@@ -20,40 +20,37 @@ Done when the branch file's Target criterion holds.
 
 ## 2. Convene the council
 
-Launch four independent members, one per model:
+Launch one independent member per row in parallel. Request Fast mode for all three.
 
-| Model | Preferred speed | Review lens |
+| Model | Model ID | T3 Code `target.options` |
 | --- | --- | --- |
-| GPT-6.2 Sol | Ultrafast | Defects |
-| Fable 5.2 | Fast, when supported | Patterns |
-| Opus 5.5 | Fast, when supported | Defects |
-| GPT-6.2 Astra | Fast, when supported | Patterns |
+| GPT-6.3 Astra | `gpt-6.3-astra` | `{"serviceTier":"priority"}` |
+| Opus 5.5 | `claude-opus-5-5` | `{"fastMode":true}` |
+| Fable 5.2 | `claude-fable-5-2` | `{"fastMode":true}` |
 
-A review splits the seats by lens, one model of each provider per lens, because a member asked for both spends its attention on defects and skims the comparison with existing code. Each member gets only its own lens brief from the branch file. An investigation has one brief; every seat gets it.
+For a review, give every member both the **Defects** and **Patterns** briefs. For an investigation, give all three the same investigation brief.
 
-- Look up exact model identifiers and supported speed options through the host. Pass the advertised speed settings explicitly when launching each member. If the preferred speed is unavailable, use the fastest supported speed for that same model and disclose it. Keep reasoning effort independent of speed; preserve the host default unless the user specifies it.
-- If a requested model is unavailable, name the gap and get the user's approval for a specific alternative. Keep investigating while you wait. Keep the council to these four seats; an approved replacement fills its original seat.
+- Check the host's model IDs and speed options. Set Fast explicitly for each member. Preserve the default reasoning effort unless the user specifies it.
+- If a model or Fast mode is unavailable, name the gap and get the user's approval before substituting a model or speed. Keep investigating while you wait. A replacement takes the original seat.
 - Without cross-provider delegation, report the council as blocked. Two runs of one model, or you alone, make no council.
 - Give every member the same packet: the snapshot, raw requirements, repository instructions, source locations, and raw evidence or check results. Leave your own hypothesis out.
 - Launch members blind, before any member sees another's conclusions. Each is a read-only leaf.
 
 ### Terminal hosts
 
-A terminal agent (Claude Code, Codex CLI) has cross-provider delegation through the other lab's headless CLI, which runs each model in its own official harness. Use it before reporting the council as blocked.
+In Claude Code or Codex CLI, use a native subagent only if it can select the exact model and Fast mode. Otherwise run the corresponding headless command from the repository. Replace the placeholders with separate brief and output paths for each member.
 
-| Seat | From Claude Code | From Codex CLI |
-| --- | --- | --- |
-| GPT-6.2 Sol | `codex exec --ephemeral -s read-only -m gpt-6.2-sol -c service_tier='"ultrafast"' -C <repo> -o <out> -` | native subagent, or the same command |
-| GPT-6.2 Astra | `codex exec --ephemeral -s read-only -m gpt-6.2-astra -c service_tier='"priority"' -C <repo> -o <out> -` | native subagent, or the same command |
-| Fable 5.2 | native subagent, model `fable` | `claude -p --model claude-fable-5-2 --permission-mode plan --output-format json < <brief>` |
-| Opus 5.5 | native subagent, model `opus` | `claude -p --model claude-opus-5-5 --permission-mode plan --output-format json < <brief>` |
+| Member | Command |
+| --- | --- |
+| GPT-6.3 Astra | `codex exec --ephemeral -s read-only -m gpt-6.3-astra -c service_tier='"priority"' -C <repo> -o <out> - < <brief>` |
+| Opus 5.5 | `claude -p --model claude-opus-5-5 --settings '{"fastMode":true}' --permission-mode plan --output-format json < <brief>` |
+| Fable 5.2 | `claude -p --model claude-fable-5-2 --settings '{"fastMode":true}' --permission-mode plan --output-format json < <brief>` |
 
-- Write the brief to a file and pipe it on stdin (`-` for `codex exec`). Add `--skip-git-repo-check` outside a git repo. Read each member's report from `-o <out>` or the JSON `result`.
-- Launch all four in parallel (background shell jobs, or parallel subagent calls) so no member waits on another.
-- Codex speed ids come from `~/.codex/models_cache.json` (`service_tiers`: `priority` = Fast, `ultrafast` = Ultrafast). For `claude -p`, read `usage.speed` from the JSON output; if it is `standard`, report the Claude seat as run at standard speed.
+- For Codex, add `--skip-git-repo-check` outside a Git repository. Read the report from `<out>`.
+- For Claude, read the JSON `result` and check `usage.speed`. Report any automatic fallback to standard speed or missing speed confirmation.
 - Inside Rex, you may instead open each member in its own pane (`rex` skill) so the user can watch, but still collect reports from the output files.
 
-Brief each member with the branch file's **Brief** (for a review, the brief of its lens), the absolute path to [reuse before implementation](references/reuse-before-build.md), and:
+Give each member the full **Brief** section from the branch file, the absolute path to [reuse before implementation](references/reuse-before-build.md), and the following instructions.
 
 > Read the reuse gate. Trace the existing data/code path and supply its decision record for each proposed addition; a list of reusable symbols is insufficient. Challenge unnecessary changes and conflicts between the story and existing behavior. Cite a source location for every claim. Separate verified facts from hypotheses. Report your verification limits. Make no edits, post no comments, and launch no agents.
 

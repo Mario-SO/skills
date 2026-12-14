@@ -12,7 +12,7 @@ Done when the base resolves, the diff is non-empty, and you can state the intend
 
 ## Brief
 
-Two lenses, two members each (see the seat table). Give a member only its own brief.
+> Complete both passes independently. Return one report with **Defects** and **Patterns** sections. If you find no defects, say so. If the diff has no additions, report zero additions audited.
 
 ### Defects brief
 
@@ -20,7 +20,7 @@ Two lenses, two members each (see the seat table). Give a member only its own br
 
 ### Patterns brief
 
-> Your only job is to find where this change does something the repository or its dependencies already do, or does it a different way from the rest of the codebase. Do not report correctness defects.
+> Compare the change with existing code. Identify work the repository or its dependencies already do and departures from repository patterns.
 >
 > 1. **List every addition in the diff**: new files, exported functions and helpers, dependencies, events or topics, API operations and fields, config variables, stored state, test helpers and fakes, and every block that parses, formats, validates, retries, maps errors, or talks to an external service by hand.
 > 2. **For each addition, run three searches and keep what you ran:**
@@ -40,7 +40,7 @@ Two lenses, two members each (see the seat table). Give a member only its own br
 
 - Confirm each finding applies to the snapshot. A pre-existing defect counts when the change makes it reachable or worse.
 - A patterns row marked "different" is a finding once you have opened the precedent and confirmed it does the same job. The precedent is the evidence: an unwritten pattern that the rest of the code follows counts as much as a documented one. Dismiss a row only with the requirement the existing path cannot meet.
-- A patterns report with fewer rows than the diff has additions is incomplete. Send it back for the missing rows, or audit them yourself.
+- Check each member's report for both sections and one patterns row per addition. Ask that member to complete any missing work. If a report remains incomplete, mark the council partial and identify the gap.
 - Formatting and naming taste count only when they break a documented convention or cause a material maintenance cost.
 - When fixes are authorized, apply the smallest correction that fits repository patterns, rerun affected checks, and send material fixes to a fresh blind review.
 
