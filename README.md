@@ -7,7 +7,7 @@ Agent skills for work I want to delegate from start to finish.
 Install with the [Skills CLI](https://github.com/vercel-labs/skills). Add `-g` to install across projects; the installer lets you choose your agent.
 
 ```sh
-npx skills@latest add Mario-SO/skills --skill all-in council
+npx skills@latest add Mario-SO/skills --skill all-in council polish-landing
 ```
 
 `council` also installs on its own:
@@ -52,6 +52,20 @@ Use council to investigate https://github.com/owner/repo/issues/123
 - *What if a model or Fast mode is unavailable?* It asks you to approve a specific substitute. Without cross-provider delegation, it reports the council as blocked.
 
 **It's working if** every finding has a location and evidence, a substantiated finding survives even when one member alone raised it, and partial councils say so.
+
+## polish-landing
+
+**What it does.** Runs your app in The Browser, ranks the five biggest hierarchy and density problems, then fixes them. It checks every page on cold 3G, follows the main flows with touch and mouse, and trims initial JavaScript and web fonts.
+
+**When to reach for it.** Invoke it by name for a full polish pass. Name a page to limit the scope.
+
+```text
+Use polish-landing on the marketing site, including pricing and signup.
+```
+
+**Requirements.** A runnable production build, The Browser, screenshot and video capture, network throttling, performance tracing and font tooling.
+
+**It's working if** every fix has paired screenshots and videos, each route has before and after measurements, and the font changes pass a pixel comparison.
 
 ## Writing approach
 
