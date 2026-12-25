@@ -20,34 +20,29 @@ Done when the branch file's Target criterion holds.
 
 ## 2. Convene the council
 
-Launch one independent member per row in parallel. Request Fast mode for all three.
+Launch three independent members in parallel: the latest **Astra** (OpenAI), the latest **Opus** and the latest **Fable** (both Anthropic). Run each on high reasoning effort, and in Fast mode where the model offers it.
 
-| Model | Model ID | T3 Code `target.options` |
-| --- | --- | --- |
-| GPT-6.3 Astra | `gpt-6.3-astra` | `{"serviceTier":"priority"}` |
-| Opus 5.5 | `claude-opus-5-5` | `{"fastMode":true}` |
-| Fable 5.2 | `claude-fable-5-2` | `{"fastMode":true}` |
+Give every member the full brief from the branch file.
 
-For a review, give every member both the **Defects** and **Patterns** briefs. For an investigation, give all three the same investigation brief.
-
-- Check the host's model IDs and speed options. Set Fast explicitly for each member. Preserve the default reasoning effort unless the user specifies it.
-- If a model or Fast mode is unavailable, name the gap and get the user's approval before substituting a model or speed. Keep investigating while you wait. A replacement takes the original seat.
+- Resolve "latest" from the host's live model list, never from memory: the highest version in each family. Read the option names for effort and speed from the same list.
+- If a model has no Fast mode, run it at standard speed and say so in the report.
+- If a whole family is unavailable, name the gap and get the user's approval before substituting a model. Keep investigating while you wait. A replacement takes the original seat.
 - Without cross-provider delegation, report the council as blocked. Two runs of one model, or you alone, make no council.
 - Give every member the same packet: the snapshot, raw requirements, repository instructions, source locations, and raw evidence or check results. Leave your own hypothesis out.
 - Launch members blind, before any member sees another's conclusions. Each is a read-only leaf.
 
 ### Terminal hosts
 
-In Claude Code or Codex CLI, use a native subagent only if it can select the exact model and Fast mode. Otherwise run the corresponding headless command from the repository. Replace the placeholders with separate brief and output paths for each member.
+In Claude Code or Codex CLI, use a native subagent only if it can select the exact model and high effort. Otherwise run the headless command from the repository, with separate brief and output paths for each member.
 
 | Member | Command |
 | --- | --- |
-| GPT-6.3 Astra | `codex exec --ephemeral -s read-only -m gpt-6.3-astra -c service_tier='"priority"' -C <repo> -o <out> - < <brief>` |
-| Opus 5.5 | `claude -p --model claude-opus-5-5 --settings '{"fastMode":true}' --permission-mode plan --output-format json < <brief>` |
-| Fable 5.2 | `claude -p --model claude-fable-5-2 --settings '{"fastMode":true}' --permission-mode plan --output-format json < <brief>` |
+| Astra | `codex exec --ephemeral -s read-only -m <astra-id> -c model_reasoning_effort='"high"' -c service_tier='"priority"' -C <repo> -o <out> - < <brief>` |
+| Opus | `claude -p --model opus --effort high --settings '{"fastMode":true}' --permission-mode plan --output-format json < <brief> > <out>` |
+| Fable | `claude -p --model fable --effort high --settings '{"fastMode":true}' --permission-mode plan --output-format json < <brief> > <out>` |
 
-- For Codex, add `--skip-git-repo-check` outside a Git repository. Read the report from `<out>`.
-- For Claude, read the JSON `result` and check `usage.speed`. Report any automatic fallback to standard speed or missing speed confirmation.
+- For Codex, take `<astra-id>` from `codex debug models`: the highest-versioned `astra` slug. Add `--skip-git-repo-check` outside a Git repository.
+- For Claude, `opus` and `fable` are aliases for the latest model. In the JSON output, read the report from `result`, the actual model from `modelUsage`, and the actual speed from `usage.speed`.
 - Inside Rex, you may instead open each member in its own pane (`rex` skill) so the user can watch, but still collect reports from the output files.
 
 Give each member the full **Brief** section from the branch file, the absolute path to [reuse before implementation](references/reuse-before-build.md), and the following instructions.
@@ -68,4 +63,4 @@ Done when every claim is verified, dismissed with a reason, or open with its mis
 
 ## 4. Report
 
-Follow the branch file's **Report** section. Always state the actual models and speed settings used, any unsupported speed requests, the verification you performed, the limits, and the status: complete, partial, blocked, or inconclusive. Council agreement is evidence, not proof.
+Follow the branch file's **Report** section. Always state the actual model versions, effort and speed used, the verification you performed, the limits, and the status: complete, partial, blocked, or inconclusive. Council agreement is evidence, not proof.

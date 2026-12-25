@@ -37,7 +37,7 @@ Use all-in to fix https://github.com/owner/repo/issues/123
 
 ## council
 
-**What it does.** The council requests Fast mode for GPT-6.3 Astra, Opus 5.5, and Fable 5.2. Each model independently checks for defects and departures from repository patterns. The council can also investigate an issue before implementation. The coordinator verifies the models' claims and reports what the evidence supports.
+**What it does.** The council runs the latest Astra, Opus, and Fable models on high effort, in Fast mode where available. In a review, each model independently verifies that the solution is sound and finds ways to simplify it, including departures from repository patterns. Rounds repeat until all three agree nothing is left worth changing, the council reports a deadlock, or five rounds have run. The council can also investigate an issue before implementation. The coordinator verifies the models' claims and reports what the evidence supports.
 
 **When to reach for it.** Type it, or the agent reaches for it when you ask for a council review or investigation.
 
@@ -49,7 +49,7 @@ Use council to investigate https://github.com/owner/repo/issues/123
 **Common questions.**
 
 - *Does it change code?* It reports by default. Ask explicitly for fixes or posted review comments.
-- *What if a model or Fast mode is unavailable?* It asks you to approve a specific substitute. Without cross-provider delegation, it reports the council as blocked.
+- *What if a model is unavailable?* It asks you to approve a specific substitute. A model without Fast mode runs at standard speed. Without cross-provider delegation, it reports the council as blocked.
 
 **It's working if** every finding has a location and evidence, a substantiated finding survives even when one member alone raised it, and partial councils say so.
 
